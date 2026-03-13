@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  # --------------------------------------------------------------------------
+  # WhatsApp Bot
+  # --------------------------------------------------------------------------
+  bot:
+    build: .
+    container_name: whatsapp-bot
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - .env
+    depends_on:
+      evolution:
+        condition: service_healthy
+    networks:
+      - bot-network
+
+  # --------------------------------------------------------------------------
+  # Evolution API (optional — remove if you already have an instance running)
+  # --------------------------------------------------------------------------
+  evolution:
+    image: atendai/evolution-api:latest
+    container_name: evolution-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - AUTHENTICATION_API_KEY=your_evolution_api_key_here
+      - AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES=true
+    volumes:
+      - evolution_data:/evolution/instances
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bot-network
+
+volumes:
+  evolution_data:
+
+networks:
+  bot-network:
+    driver: bridge

@@ -1,0 +1,28 @@
+{
+  "name": "evolution-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp bot starter kit using Evolution API and Node.js",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "evolution-api",
+    "chatbot",
+    "webhook",
+    "automation"
+  ],
+  "author": "David Abreu",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
